@@ -1,0 +1,26 @@
+name = "fsambo"
+version = "0.1.0"
+license = "AGPL-3.0-or-later"
+author = "fsambo contributors"
+description = "Sequential and model-based global optimization in modern Fortran: a translation of sambo"
+keywords = ["optimization", "global-optimization", "bayesian-optimization", "sce-ua"]
+
+[build]
+auto-executables = false
+auto-tests = true
+auto-examples = true
+
+[library]
+source-dir = "src"
+
+[fortran]
+implicit-typing = false
+implicit-external = false
+source-form = "free"
+
+[dependencies]
+scifort = { path = "../public_domain/github/scifort" }
+fscikit-learn = { path = "../public_domain/github/fscikit-learn" }
+# scifort and fscikit-learn both depend on a package named lbfgsb; fscikit-learn's
+# vendored copy extends Jacob Williams' version (it adds scipynorm), so use it for both
+lbfgsb = { path = "../public_domain/github/fscikit-learn/vendor/lbfgsb" }
