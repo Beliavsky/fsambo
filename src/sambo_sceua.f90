@@ -184,7 +184,7 @@ select case (w%stop)
 case (stop_callback)
    message = 'Optimization callback returned True'
 case (stop_max_nfev)
-   write (message, '(a)') 'Maximum function evaluations reached'
+   message = 'Maximum function evaluations reached'
    success = .false.
 end select
 nit = iteration + 1
